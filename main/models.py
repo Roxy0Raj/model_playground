@@ -6,5 +6,23 @@ from django.db import models
 #every row in database is represented by an object of this class
 
 class Student(models.Model):
+    GENDERS =(
+        ('f', 'Female'),
+        ('m', 'Male'),
+        ('u', 'Undisclosed')
+    )
+    
     name = models.CharField(max_length = 100)
-    roll_number = models.IntegerField()
+    
+    roll_number = models.IntegerField(unique = True)
+    #text
+    address = models.TextField(null = True)
+
+    phone_number = models.CharField(max_length = 15, null = True, blank = True)
+
+    email = models.EmailField(null = True)
+    gender = models.CharField(max_length = 1, choices = GENDERS, null =True)
+
+    def __str__(self):
+        return self.name
+
